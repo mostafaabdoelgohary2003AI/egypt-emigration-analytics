@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egyptian Emigration: What the Data Actually Shows</title>
+<style>
+:root{--teal:#17C5C5;--blue:#1B7FC4;--bg:#08131b;--panel:#0e1f2b;--line:#1c3543;--text:#e8f4f7;--muted:#8fa9b8;--warn:#f2b34b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(27,127,196,.18),transparent),radial-gradient(900px 500px at 0% 0%,rgba(23,197,197,.12),transparent),var(--bg);color:var(--text);font-family:Poppins,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 22px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+.eyebrow{color:var(--teal);letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:600}
+h1{font-size:clamp(28px,4.2vw,46px);line-height:1.1;margin:10px 0 12px;font-weight:700}
+h1 span{background:linear-gradient(90deg,var(--teal),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);max-width:760px;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:34px 0 10px}
+.kpi{background:linear-gradient(160deg,rgba(23,197,197,.10),rgba(27,127,196,.05));border:1px solid var(--line);border-radius:14px;padding:18px}
+.kpi b{display:block;font-size:30px;font-weight:700;letter-spacing:-.5px}
+.kpi small{color:var(--muted);font-size:12.5px;display:block;margin-top:6px}
+.kpi .sub{color:var(--teal);font-size:12px;font-weight:600}
+section{margin:44px 0}
+h2{font-size:22px;margin:0 0 6px;font-weight:600}
+h2 .n{color:var(--teal);font-size:13px;font-weight:700;letter-spacing:.12em;display:block;margin-bottom:6px}
+p{color:#cfe2ea;max-width:860px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 8px;margin-top:18px}
+.card .cap{color:var(--muted);font-size:12.5px;margin:2px 0 10px}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.axis text{fill:var(--muted);font-size:11px}
+.grid line{stroke:var(--line);stroke-width:1}
+.lbl{fill:var(--text);font-size:11.5px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+.note{border-left:3px solid var(--warn);background:rgba(242,179,75,.07);padding:14px 16px;border-radius:0 12px 12px 0;margin-top:18px;font-size:14px;color:#f0e2c8}
+.defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:18px}
+.def{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.def b{font-size:26px;display:block}
+.def span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--teal);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-decoration:none;border-bottom:1px dotted rgba(23,197,197,.5)}
+footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.tag{display:inline-block;font-size:11px;color:var(--teal);border:1px solid rgba(23,197,197,.4);border-radius:99px;padding:2px 10px;margin-right:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Data analysis &middot; Egypt &middot; 1990&ndash;2024</div>
+  <h1>Egyptians are leaving, but not for the reason <span>everyone repeats</span></h1>
+  <p class="lede">A data project on Egyptian emigration. Six public sources, loaded into SQL, and one uncomfortable result: the size of the Egyptian-born population abroad tracks Gulf demand for labour far more closely than it tracks the currency collapses that dominate the public conversation.</p>
+</header>
+
+<div class="kpis" id="kpis"></div>
+
+<section>
+  <h2><span class="n">01 / THE MEASUREMENT PROBLEM</span>Three different answers to "how many Egyptians are abroad?"</h2>
+  <p>The first finding is a definitional one. The two most-quoted numbers measure different things, and any analysis that quietly picks one is misleading.</p>
+  <div class="defs">
+    <div class="def"><b>4,820,002</b><span>Egyptian-born people living outside Egypt, mid-2024. Counts people by country of birth, so it excludes Egyptian nationals born abroad and includes naturalised citizens. <br><em>UN DESA, International Migrant Stock 2024</em></span></div>
+    <div class="def"><b>11.09 million</b><span>Egyptians abroad, end-2023, as counted by Egyptian official sources (nationals and their descendants, including second and third generation). <br><em>CAPMAS, citing World Bank estimates</em></span></div>
+  </div>
+  <p style="margin-top:16px">The gap is not an error in either source: it is roughly the size of the second-generation population in the Gulf and North America. This project uses the UN series for trend analysis because it is built the same way in every round, and reports the CAPMAS number wherever the question is about nationals rather than the foreign-born.</p>
+  <div class="note">A third answer exists for professions. The Engineers Syndicate has publicly given both &ldquo;about 243,000 engineers abroad, 40% of members&rdquo; and, from its own head in January 2026, &ldquo;no accurate statistic, possibly not less than 100,000&rdquo;. Where professional bodies disagree by a factor of two, this project cites the range and does not average it.</div>
+</section>
+
+<section>
+  <h2><span class="n">02 / THE STOCK</span>The Egyptian-born population abroad grew 2.96&times; in 34 years</h2>
+  <div class="card">
+    <div class="cap">Egyptian-born population abroad, mid-year stock. UN DESA, International Migrant Stock 2024.</div>
+    <div id="c1"></div>
+    <div class="legend"><span><i style="background:var(--teal)"></i>All destinations</span><span><i style="background:var(--blue)"></i>Six Gulf states</span></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">03 / THE DESTINATIONS</span>Still a Gulf story, but the Gulf is no longer the whole story</h2>
+  <div class="card">
+    <div class="cap">Top 12 destinations, Egyptian-born population 2024.</div>
+    <div id="c2"></div>
+  </div>
+  <p style="margin-top:16px">The Gulf share of the diaspora fell from 72.6% in 1990 to 65.4% in 2024. Since 2010 the largest absolute additions were Jordan (+386,000), Kuwait (+282,000), the UAE (+280,000), Saudi Arabia (+181,000), the United States (+115,000) and Italy (+82,000).</p>
+  <div class="note"><strong>Jordan, honestly.</strong> Jordan is the third-largest destination in the UN data and the fastest-growing one since 2010, which surprises most readers. Three things explain it and the data cannot separate them: Jordan hosts a large Egyptian expatriate workforce in services and construction; it is a staging point for Egyptians whose final destination is the Gulf or who are waiting on third-country visas; and the UN series is built from Jordanian population registers, which count residents of Egyptian origin rather than only the foreign-born. The chart shows the level; it should not be read as 386,000 new departures to Amman.</div>
+</section>
+
+<section>
+  <h2><span class="n">04 / THE FINDING</span>Gulf demand moves the numbers. Devaluation does not.</h2>
+  <p>Emigration is usually explained in Egypt as a push story: the pound collapses, wages evaporate, people leave. The stock data does not support that. Splitting the 34 years into the seven UN measurement periods and comparing each period's annual addition against the two candidate drivers gives the opposite ranking.</p>
+  <div class="card">
+    <div class="cap">Bars: net addition to the Egyptian-born population abroad per year in each period. Line: average Brent crude price in the same period, a proxy for Gulf labour demand.</div>
+    <div id="c3"></div>
+    <div class="legend"><span><i style="background:var(--teal)"></i>Added per year</span><span><i style="background:#f2b34b"></i>Brent, USD/bbl (avg)</span></div>
+  </div>
+  <div class="card">
+    <div class="cap">Same bars, against the change in the Egyptian pound per US dollar over the period.</div>
+    <div id="c4"></div>
+    <div class="legend"><span><i style="background:var(--teal)"></i>Added per year</span><span><i style="background:#e4695a"></i>EGP depreciation over period, %</span></div>
+  </div>
+  <p style="margin-top:16px">Correlation across the seven periods: <strong>+0.84</strong> with the average Brent price, <strong>&minus;0.36</strong> with the pound's depreciation. The two periods with the largest devaluations on record, 2015&ndash;2020 (105%) and 2020&ndash;2024 (187%), are the two weakest periods for diaspora growth after 2000. The strongest period, 2010&ndash;2015, added 196,000 people a year while the pound was broadly stable and oil averaged $102.</p>
+  <div class="note">Read this as association, not proof, and read the limits out loud. There are only seven periods, so no regression here can carry much weight. Stock is not flow: it nets out deaths, returns and reclassification, and UN rounds revise earlier years. The 2015&ndash;2020 dip has an obvious competing explanation, the pandemic and Saudi labour-market nationalisation, which this dataset cannot separate from the currency effect. What the data does rule out is the simple version of the push story: devaluation alone did not produce the exodus, and the pull side explains more of the variance.</div>
+</section>
+
+<section>
+  <h2><span class="n">05 / THE PROFESSIONS</span>Doctors: a real outflow, measured badly</h2>
+  <p>Egyptian doctors are the clearest case of skilled emigration and the worst measured. The WHO series shows density rising from 4.94 per 10,000 in 2003 to 6.97 in 2019, then jumping to 11.11 in 2020 and 11.80 in 2021: that jump is a change in what the indicator counts, not 56,000 doctors appearing in a year, and this dashboard does not treat it as a trend.</p>
+  <div class="card">
+    <div class="cap">Medical doctors per 10,000 population, Egypt. WHO Global Health Observatory, HWF_0001. The 2020 step is a definition/reporting break.</div>
+    <div id="c5"></div>
+  </div>
+  <table>
+    <tr><th>Claim</th><th>Figure</th><th>Source and year</th></tr>
+    <tr><td>Doctors who emigrated in 2023</td><td class="num">~7,000</td><td>Head of the Egyptian Medical Syndicate, reported by AUC Alternative Policy Solutions, 5 May 2025</td></tr>
+    <tr><td>Egyptian doctors working abroad</td><td class="num">~120,000 of 380,000 registered</td><td>Medical Syndicate data, 2022, reported by Zawia3 (27 Jan 2024) and Egypt Independent (30 Dec 2024)</td></tr>
+    <tr><td>Public-sector doctors who resigned in 2022</td><td class="num">4,261 (vs 4,127 in 2021)</td><td>Medical Syndicate statement, reported by Ahram Online, 8 Jan 2023</td></tr>
+    <tr><td>Engineers working abroad</td><td class="num">100,000&ndash;243,000</td><td>Engineers Syndicate statements, 2015&ndash;2026 (range, not a point estimate)</td></tr>
+    <tr><td>Egyptian engineers accredited in Saudi Arabia</td><td class="num">71,808</td><td>Saudi Engineering Authority, September 2016</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">06 / THE GRADUATES</span>Students went from 21,000 to 63,000 a year in eight years</h2>
+  <p>The one series that measures graduates leaving directly is the count of Egyptian students enrolled in tertiary education outside Egypt. It nearly tripled between 2015 and 2023, and the destination mix is completely different from the labour migration map: Russia, Turkey and Germany lead, not the Gulf.</p>
+  <div class="card">
+    <div class="cap">Egyptian students enrolled in tertiary education abroad, all destinations. UNESCO Institute for Statistics, indicator 26436.</div>
+    <div id="c6"></div>
+  </div>
+  <div class="card">
+    <div class="cap">Top study destinations, 2023 (ISO3 codes).</div>
+    <div id="c7"></div>
+  </div>
+  <div class="note">UIS figures for 2024 and 2025 are still incomplete in the November 2026 release, so the series stops at 2023. Egypt also does not report to UIS every year, which is why the series is built at the destination end.</div>
+</section>
+
+<section>
+  <h2><span class="n">07 / THE MONEY</span>Remittances, the financial mirror of the diaspora</h2>
+  <div class="card">
+    <div class="cap">Personal remittances received, USD billions, Egypt. World Bank WDI, BX.TRF.PWKR.CD.DT.</div>
+    <div id="c8"></div>
+  </div>
+  <p style="margin-top:16px">The 2023 dip to $19.5bn is not fewer Egyptians sending money: it is the parallel exchange rate, which pushed transfers off the official books until the March 2024 devaluation. A good illustration of why an analyst checks a series' definition before drawing a conclusion from a drop.</p>
+</section>
+
+<section>
+  <h2><span class="n">08 / SOURCES</span>Every series, with its year and its definition</h2>
+  <table>
+    <tr><th>Series</th><th>Source</th><th>Covers</th><th>What it measures</th></tr>
+    <tr><td>Egyptian-born population by destination</td><td><a href="https://www.un.org/development/desa/pd/content/international-migrant-stock">UN DESA, International Migrant Stock 2024</a>, Table 1</td><td>1990&ndash;2024, 8 rounds</td><td>Foreign-born from Egypt resident in each country, mid-year</td></tr>
+    <tr><td>Net migration, migrant stock, remittances, unemployment, inflation, exchange rate, GDP</td><td><a href="https://databank.worldbank.org/source/world-development-indicators">World Bank WDI</a> (bulk download, last updated 16 Dec 2026)</td><td>1960&ndash;2025</td><td>National accounts and balance of payments series</td></tr>
+    <tr><td>Brent crude, annual average</td><td><a href="https://www.worldbank.org/en/research/commodity-markets">World Bank Commodity Markets (Pink Sheet)</a>, updated 3 Jan 2025</td><td>1990&ndash;2024</td><td>Monthly Brent averaged to annual; used as a Gulf demand proxy</td></tr>
+    <tr><td>Egyptian students abroad</td><td><a href="https://api.uis.unesco.org/">UNESCO Institute for Statistics</a>, indicator 26436</td><td>1998&ndash;2026, reported to 2023</td><td>Students from Egypt enrolled in tertiary education in each destination</td></tr>
+    <tr><td>Doctors per 10,000 and headcount</td><td><a href="https://www.who.int/data/gho">WHO Global Health Observatory</a>, HWF_0001 / HWF_0002</td><td>2003&ndash;2021</td><td>Physicians licensed and active; 2020 break in definition</td></tr>
+    <tr><td>Emigration approvals</td><td><a href="https://metadata.capmas.gov.eg/en/index.php/catalog/730">CAPMAS Annual Bulletin 2023</a> (DDI-EGY-CAPMAS-MigBul-2023)</td><td>2022&ndash;2023</td><td>Administrative approvals to emigrate: 247 people in 2023. Not a departure count.</td></tr>
+    <tr><td>Doctors and engineers abroad</td><td>Medical Syndicate, Engineers Syndicate, Saudi Engineering Authority, via the outlets named above</td><td>2015&ndash;2026</td><td>Self-reported membership and accreditation figures; ranges reported as ranges</td></tr>
+  </table>
+</section>
+
+<footer>
+  <span class="tag">SQL</span><span class="tag">UN DESA</span><span class="tag">World Bank</span><span class="tag">UNESCO UIS</span><span class="tag">WHO</span><span class="tag">CAPMAS</span>
+  <p style="margin-top:14px">Built by Moustafa Elgouhary. Data retrieved December 2026. Analysis queries are in <code>sql/queries.sql</code>; the SQLite database is <code>egypt_migration.db</code>. Every number on this page comes from the sources listed above; where a source is a range or has a definitional break, the page says so.</p>
+</footer>
+</div>
+<script>
+const D = {
+ "years": [
+  1990,
+  1995,
+  2000,
+  2005,
+  2010,
+  2015,
+  2020,
+  2024
+ ],
+ "total": [
+  1630728,
+  1750423,
+  1921183,
+  2371080,
+  3213308,
+  4193177,
+  4454277,
+  4820002
+ ],
+ "gulf": [
+  1183600,
+  1259873,
+  1376173,
+  1730111,
+  2274558,
+  2914740,
+  2952416,
+  3152659
+ ],
+ "top": [
+  {
+   "d": "Saudi Arabia",
+   "y1990": 842428,
+   "y2024": 1498313
+  },
+  {
+   "d": "United Arab Emirates",
+   "y1990": 165437,
+   "y2024": 841883
+  },
+  {
+   "d": "Jordan",
+   "y1990": 129780,
+   "y2024": 767948
+  },
+  {
+   "d": "Kuwait",
+   "y1990": 133572,
+   "y2024": 449863
+  },
+  {
+   "d": "United States of America*",
+   "y1990": 68959,
+   "y2024": 262714
+  },
+  {
+   "d": "Qatar",
+   "y1990": 174,
+   "y2024": 192680
+  },
+  {
+   "d": "Italy",
+   "y1990": 13307,
+   "y2024": 157018
+  },
+  {
+   "d": "Oman",
+   "y1990": 19605,
+   "y2024": 84977
+  },
+  {
+   "d": "Bahrain",
+   "y1990": 22384,
+   "y2024": 84943
+  },
+  {
+   "d": "Canada",
+   "y1990": 27287,
+   "y2024": 79528
+  },
+  {
+   "d": "Australia*",
+   "y1990": 37470,
+   "y2024": 46879
+  },
+  {
+   "d": "T\u00fcrkiye",
+   "y1990": 2365,
+   "y2024": 42894
+  }
+ ],
+ "periods": [
+  {
+   "p": "1990-1995",
+   "added": 23939,
+   "brent": 19.2,
+   "dep": 119,
+   "youth": 28.6,
+   "infl": 14.1
+  },
+  {
+   "p": "1995-2000",
+   "added": 34152,
+   "brent": 17.5,
+   "dep": 2,
+   "youth": 24.9,
+   "infl": 6.9
+  },
+  {
+   "p": "2000-2005",
+   "added": 89979,
+   "brent": 29.0,
+   "dep": 66,
+   "youth": 27.4,
+   "infl": 4.7
+  },
+  {
+   "p": "2005-2010",
+   "added": 168446,
+   "brent": 70.4,
+   "dep": -3,
+   "youth": 27.5,
+   "infl": 10.4
+  },
+  {
+   "p": "2010-2015",
+   "added": 195974,
+   "brent": 102.1,
+   "dep": 37,
+   "youth": 31.0,
+   "infl": 9.6
+  },
+  {
+   "p": "2015-2020",
+   "added": 52220,
+   "brent": 57.2,
+   "dep": 105,
+   "youth": 29.5,
+   "infl": 15.4
+  },
+  {
+   "p": "2020-2024",
+   "added": 91431,
+   "brent": 73.8,
+   "dep": 187,
+   "youth": 17.5,
+   "infl": 14.5
+  }
+ ],
+ "fx": [
+  [
+   1990,
+   1.55
+  ],
+  [
+   1991,
+   3.13800833333333
+  ],
+  [
+   1992,
+   3.32174833333333
+  ],
+  [
+   1993,
+   3.3525175
+  ],
+  [
+   1994,
+   3.38513333333333
+  ],
+  [
+   1995,
+   3.39220833333333
+  ],
+  [
+   1996,
+   3.39148333333333
+  ],
+  [
+   1997,
+   3.38875
+  ],
+  [
+   1998,
+   3.388
+  ],
+  [
+   1999,
+   3.39525
+  ],
+  [
+   2000,
+   3.47205
+  ],
+  [
+   2001,
+   3.973
+  ],
+  [
+   2002,
+   4.49966666666666
+  ],
+  [
+   2003,
+   5.850875
+  ],
+  [
+   2004,
+   6.19624166666666
+  ],
+  [
+   2005,
+   5.77883333333333
+  ],
+  [
+   2006,
+   5.73316666666666
+  ],
+  [
+   2007,
+   5.63543333333333
+  ],
+  [
+   2008,
+   5.43249999999999
+  ],
+  [
+   2009,
+   5.54455330862977
+  ],
+  [
+   2010,
+   5.6219429176105
+  ],
+  [
+   2011,
+   5.93282765151515
+  ],
+  [
+   2012,
+   6.05605833333333
+  ],
+  [
+   2013,
+   6.87032499999999
+  ],
+  [
+   2014,
+   7.07760856060606
+  ],
+  [
+   2015,
+   7.69125833333333
+  ],
+  [
+   2016,
+   10.0254007885464
+  ],
+  [
+   2017,
+   17.7825335150635
+  ],
+  [
+   2018,
+   17.7672904218106
+  ],
+  [
+   2019,
+   16.7705818428763
+  ],
+  [
+   2020,
+   15.7591729166666
+  ],
+  [
+   2021,
+   15.6445272777113
+  ],
+  [
+   2022,
+   19.1604397412204
+  ],
+  [
+   2023,
+   30.626413698031
+  ],
+  [
+   2024,
+   45.29926
+  ]
+ ],
+ "youth": [
+  [
+   1991,
+   27.138
+  ],
+  [
+   1992,
+   25.38
+  ],
+  [
+   1993,
+   30.887
+  ],
+  [
+   1994,
+   31.078
+  ],
+  [
+   1995,
+   30.963
+  ],
+  [
+   1996,
+   25.578
+  ],
+  [
+   1997,
+   24.011
+  ],
+  [
+   1998,
+   23.265
+  ],
+  [
+   1999,
+   20.445
+  ],
+  [
+   2000,
+   24.998
+  ],
+  [
+   2001,
+   27.632
+  ],
+  [
+   2002,
+   26.4
+  ],
+  [
+   2003,
+   29.399
+  ],
+  [
+   2004,
+   28.348
+  ],
+  [
+   2005,
+   31.222
+  ],
+  [
+   2006,
+   30.516
+  ],
+  [
+   2007,
+   25.076
+  ],
+  [
+   2008,
+   25.536
+  ],
+  [
+   2009,
+   25.219
+  ],
+  [
+   2010,
+   24.583
+  ],
+  [
+   2011,
+   29.426
+  ],
+  [
+   2012,
+   34.439
+  ],
+  [
+   2013,
+   34.12
+  ],
+  [
+   2014,
+   32.198
+  ],
+  [
+   2015,
+   34.16
+  ],
+  [
+   2016,
+   33.655
+  ],
+  [
+   2017,
+   32.644
+  ],
+  [
+   2018,
+   26.252
+  ],
+  [
+   2019,
+   20.631
+  ],
+  [
+   2020,
+   18.463
+  ],
+  [
+   2021,
+   18.21
+  ],
+  [
+   2022,
+   16.342
+  ],
+  [
+   2023,
+   17.153
+  ],
+  [
+   2024,
+   17.291
+  ]
+ ],
+ "remit": [
+  [
+   1990,
+   4.3
+  ],
+  [
+   1991,
+   4.1
+  ],
+  [
+   1992,
+   6.1
+  ],
+  [
+   1993,
+   5.7
+  ],
+  [
+   1994,
+   3.7
+  ],
+  [
+   1995,
+   3.2
+  ],
+  [
+   1996,
+   3.1
+  ],
+  [
+   1997,
+   3.7
+  ],
+  [
+   1998,
+   3.4
+  ],
+  [
+   1999,
+   3.2
+  ],
+  [
+   2000,
+   2.9
+  ],
+  [
+   2001,
+   2.9
+  ],
+  [
+   2002,
+   2.9
+  ],
+  [
+   2003,
+   3.0
+  ],
+  [
+   2004,
+   3.3
+  ],
+  [
+   2005,
+   5.0
+  ],
+  [
+   2006,
+   5.3
+  ],
+  [
+   2007,
+   7.7
+  ],
+  [
+   2008,
+   8.7
+  ],
+  [
+   2009,
+   7.1
+  ],
+  [
+   2010,
+   12.5
+  ],
+  [
+   2011,
+   14.3
+  ],
+  [
+   2012,
+   19.2
+  ],
+  [
+   2013,
+   17.8
+  ],
+  [
+   2014,
+   19.6
+  ],
+  [
+   2015,
+   18.3
+  ],
+  [
+   2016,
+   18.6
+  ],
+  [
+   2017,
+   24.7
+  ],
+  [
+   2018,
+   25.5
+  ],
+  [
+   2019,
+   26.8
+  ],
+  [
+   2020,
+   29.6
+  ],
+  [
+   2021,
+   31.5
+  ],
+  [
+   2022,
+   28.3
+  ],
+  [
+   2023,
+   19.5
+  ],
+  [
+   2024,
+   29.6
+  ]
+ ],
+ "students": [
+  [
+   2010,
+   7532
+  ],
+  [
+   2011,
+   11089
+  ],
+  [
+   2012,
+   12399
+  ],
+  [
+   2013,
+   14925
+  ],
+  [
+   2014,
+   18610
+  ],
+  [
+   2015,
+   21304
+  ],
+  [
+   2016,
+   25973
+  ],
+  [
+   2017,
+   29269
+  ],
+  [
+   2018,
+   32107
+  ],
+  [
+   2019,
+   34572
+  ],
+  [
+   2020,
+   48127
+  ],
+  [
+   2021,
+   55204
+  ],
+  [
+   2022,
+   57214
+  ],
+  [
+   2023,
+   63021
+  ]
+ ],
+ "students_top": [
+  {
+   "iso": "RUS",
+   "n": 15408.0
+  },
+  {
+   "iso": "TUR",
+   "n": 9595.0
+  },
+  {
+   "iso": "DEU",
+   "n": 7710.0
+  },
+  {
+   "iso": "JOR",
+   "n": 4248.0
+  },
+  {
+   "iso": "USA",
+   "n": 4069.0
+  },
+  {
+   "iso": "GBR",
+   "n": 3538.0
+  },
+  {
+   "iso": "FRA",
+   "n": 2214.0
+  },
+  {
+   "iso": "CAN",
+   "n": 2085.0
+  },
+  {
+   "iso": "MYS",
+   "n": 2043.0
+  },
+  {
+   "iso": "QAT",
+   "n": 1834.0
+  },
+  {
+   "iso": "ITA",
+   "n": 1831.0
+  },
+  {
+   "iso": "UKR",
+   "n": 1247.0
+  }
+ ],
+ "doctors": [
+  {
+   "y": 2003,
+   "per10k": 4.94,
+   "n": 38485.0
+  },
+  {
+   "y": 2014,
+   "per10k": 7.3,
+   "n": 71221.0
+  },
+  {
+   "y": 2015,
+   "per10k": 7.63,
+   "n": 75960.0
+  },
+  {
+   "y": 2016,
+   "per10k": 7.63,
+   "n": 77579.0
+  },
+  {
+   "y": 2017,
+   "per10k": 7.43,
+   "n": 77083.0
+  },
+  {
+   "y": 2018,
+   "per10k": 7.16,
+   "n": 75686.0
+  },
+  {
+   "y": 2019,
+   "per10k": 6.97,
+   "n": 74923.0
+  },
+  {
+   "y": 2020,
+   "per10k": 11.11,
+   "n": 121394.0
+  },
+  {
+   "y": 2021,
+   "per10k": 11.8,
+   "n": 130880.0
+  }
+ ]
+};
+const fmt = n => n>=1e6 ? (n/1e6).toFixed(2)+'M' : n>=1e3 ? Math.round(n/1e3)+'k' : Math.round(n);
+const ns = 'http://www.w3.org/2000/svg';
+function el(t,a){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function frame(host,W,H,pad){const s=el('svg',{viewBox:'0 0 '+W+' '+H});host.appendChild(s);return {s:s,W:W,H:H,pad:pad};}
+function lineChart(host,series,xlabels,opt){
+  opt=opt||{};const H=opt.H||300,W=1000,pad={l:64,r:18,t:16,b:38};
+  const o=frame(host,W,H,pad);
+  const max=Math.max.apply(null,series.reduce(function(a,s){return a.concat(s.data)},[]))*1.08;
+  o.x=function(i){return pad.l+(W-pad.l-pad.r)*(xlabels.length>1?i/(xlabels.length-1):0.5)};
+  o.y=function(v){return H-pad.b-(H-pad.t-pad.b)*(v/max)};
+  [0,.25,.5,.75,1].forEach(function(f){const v=max*f,y=o.y(v);
+    o.s.appendChild(el('line',{x1:pad.l,x2:W-pad.r,y1:y,y2:y,stroke:'#1c3543'}));
+    const t=el('text',{x:pad.l-8,y:y+4,'text-anchor':'end',class:'axis'});t.textContent=fmt(v);o.s.appendChild(t);});
+  xlabels.forEach(function(lab,i){const t=el('text',{x:o.x(i),y:H-pad.b+18,'text-anchor':'middle',class:'axis'});t.textContent=lab;o.s.appendChild(t);});
+  series.forEach(function(se){
+    let d=se.data.map(function(v,i){return (i?'L':'M')+o.x(i)+','+o.y(v)}).join(' ');
+    if(se.fill){o.s.appendChild(el('path',{d:d+' L'+o.x(se.data.length-1)+','+(H-pad.b)+' L'+o.x(0)+','+(H-pad.b)+' Z',fill:se.color,opacity:.12}));}
+    o.s.appendChild(el('path',{d:d,fill:'none',stroke:se.color,'stroke-width':2.5,'stroke-linejoin':'round'}));
+    se.data.forEach(function(v,i){o.s.appendChild(el('circle',{cx:o.x(i),cy:o.y(v),r:3.5,fill:se.color}));});
+  });
+}
+function barChart(host,labels,values,opt){
+  opt=opt||{};const W=1000,rowH=32,pad={l:200,r:70,t:10,b:10};
+  const H=labels.length*rowH+20;
+  const o=frame(host,W,H,pad);o.s.setAttribute('viewBox','0 0 '+W+' '+H);
+  const max=Math.max.apply(null,values);
+  labels.forEach(function(lab,i){
+    const y=pad.t+i*rowH,w=(W-pad.l-pad.r)*(values[i]/max);
+    o.s.appendChild(el('rect',{x:pad.l,y:y+4,width:Math.max(w,2),height:rowH-12,rx:4,fill:opt.color||'#17C5C5',opacity:.85}));
+    const t=el('text',{x:pad.l-10,y:y+rowH/2+4,'text-anchor':'end',class:'lbl'});t.textContent=lab;o.s.appendChild(t);
+    const v=el('text',{x:pad.l+w+8,y:y+rowH/2+4,class:'lbl'});v.textContent=fmt(values[i]);o.s.appendChild(v);
+  });
+}
+function dualBars(host,labels,vals,line,opt){
+  opt=opt||{};const W=1000,H=330,pad={l:64,r:64,t:16,b:38};
+  const o=frame(host,W,H,pad);
+  const vmax=Math.max.apply(null,vals)*1.12;
+  const lmax=Math.max.apply(null,line)*1.2,lmin=Math.min(0,Math.min.apply(null,line)*1.15);
+  o.x=function(i){return pad.l+(W-pad.l-pad.r)*((i+0.5)/labels.length)};
+  const bw=(W-pad.l-pad.r)/labels.length*0.55;
+  const by=function(v){return H-pad.b-(H-pad.t-pad.b)*(v/vmax)};
+  const ly=function(v){return H-pad.b-(H-pad.t-pad.b)*((v-lmin)/(lmax-lmin))};
+  [0,.5,1].forEach(function(f){const y=by(vmax*f);
+    o.s.appendChild(el('line',{x1:pad.l,x2:W-pad.r,y1:y,y2:y,stroke:'#1c3543'}));
+    const t=el('text',{x:pad.l-8,y:y+4,'text-anchor':'end',class:'axis'});t.textContent=fmt(vmax*f);o.s.appendChild(t);});
+  labels.forEach(function(lab,i){const x=o.x(i);
+    o.s.appendChild(el('rect',{x:x-bw/2,y:by(vals[i]),width:bw,height:H-pad.b-by(vals[i]),rx:3,fill:'#17C5C5',opacity:.85}));
+    const t=el('text',{x:x,y:H-pad.b+18,'text-anchor':'middle',class:'axis'});t.textContent=lab;o.s.appendChild(t);});
+  const d=line.map(function(v,i){return (i?'L':'M')+o.x(i)+','+ly(v)}).join(' ');
+  o.s.appendChild(el('path',{d:d,fill:'none',stroke:opt.lineColor||'#f2b34b','stroke-width':2.5}));
+  line.forEach(function(v,i){o.s.appendChild(el('circle',{cx:o.x(i),cy:ly(v),r:4,fill:opt.lineColor||'#f2b34b'}));
+    const t=el('text',{x:o.x(i),y:ly(v)-10,'text-anchor':'middle',class:'axis'});t.textContent=(opt.fmt?v=>v:function(x){return x})(v)+(opt.suffix||'');o.s.appendChild(t);});
+}
+const k=document.getElementById('kpis');
+const last=D.total[D.total.length-1], first=D.total[0];
+const gulfShare=(D.gulf[D.gulf.length-1]/last*100).toFixed(1);
+const studLast=D.students[D.students.length-1][1];
+k.innerHTML=
+'<div class="kpi"><b>'+(last/1e6).toFixed(2)+'M</b><small>Egyptian-born people abroad, 2024</small><span class="sub">UN DESA</span></div>'+
+'<div class="kpi"><b>'+(last/first).toFixed(2)+'&times;</b><small>growth since 1990 ('+(first/1e6).toFixed(2)+'M)</small><span class="sub">1990&ndash;2024</span></div>'+
+'<div class="kpi"><b>'+gulfShare+'%</b><small>live in six Gulf states, down from 72.6% in 1990</small><span class="sub">Saudi, UAE, Kuwait, Qatar, Oman, Bahrain</span></div>'+
+'<div class="kpi"><b>'+fmt(studLast)+'</b><small>Egyptian students studying abroad, 2023 (21,304 in 2015)</small><span class="sub">UNESCO UIS</span></div>';
+lineChart(document.getElementById('c1'),[{data:D.total,color:'#17C5C5',fill:true},{data:D.gulf,color:'#1B7FC4'}],D.years.map(String),{});
+barChart(document.getElementById('c2'),D.top.map(function(t){return t.d.replace('*','')}),D.top.map(function(t){return t.y2024}),{});
+const pl=D.periods.map(function(p){return p.p});
+dualBars(document.getElementById('c3'),pl,D.periods.map(function(p){return p.added}),D.periods.map(function(p){return p.brent}),{});
+dualBars(document.getElementById('c4'),pl,D.periods.map(function(p){return p.added}),D.periods.map(function(p){return p.dep||0}),{lineColor:'#e4695a',suffix:'%'});
+lineChart(document.getElementById('c5'),[{data:D.doctors.map(function(d){return d.per10k}),color:'#17C5C5'}],D.doctors.map(function(d){return String(d.y)}),{H:260});
+lineChart(document.getElementById('c6'),[{data:D.students.map(function(s){return s[1]}),color:'#17C5C5',fill:true}],D.students.map(function(s){return String(s[0])}),{H:260});
+barChart(document.getElementById('c7'),D.students_top.map(function(s){return s.iso}),D.students_top.map(function(s){return s.n}),{});
+lineChart(document.getElementById('c8'),[{data:D.remit.map(function(r){return r[1]}),color:'#1B7FC4',fill:true}],D.remit.map(function(r){return String(r[0])}),{H:260});
+</script>
+</body>
+</html>

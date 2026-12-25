@@ -1,0 +1,577 @@
+origin,destination,dest_code,year,stock
+Egypt,Antigua and Barbuda,28,1990,12
+Egypt,Antigua and Barbuda,28,1995,10
+Egypt,Antigua and Barbuda,28,2000,8
+Egypt,Antigua and Barbuda,28,2005,9
+Egypt,Antigua and Barbuda,28,2010,9
+Egypt,Antigua and Barbuda,28,2015,10
+Egypt,Antigua and Barbuda,28,2020,9
+Egypt,Antigua and Barbuda,28,2024,9
+Egypt,Argentina,32,1990,250
+Egypt,Argentina,32,1995,242
+Egypt,Argentina,32,2000,236
+Egypt,Argentina,32,2005,250
+Egypt,Argentina,32,2010,273
+Egypt,Argentina,32,2015,283
+Egypt,Argentina,32,2020,291
+Egypt,Argentina,32,2024,298
+Egypt,Australia*,36,1990,37470
+Egypt,Australia*,36,1995,38550
+Egypt,Australia*,36,2000,37608
+Egypt,Australia*,36,2005,38735
+Egypt,Australia*,36,2010,41795
+Egypt,Australia*,36,2015,44717
+Egypt,Australia*,36,2020,47278
+Egypt,Australia*,36,2024,46879
+Egypt,Austria,40,1990,5316
+Egypt,Austria,40,1995,6690
+Egypt,Austria,40,2000,8303
+Egypt,Austria,40,2005,11878
+Egypt,Austria,40,2010,12617
+Egypt,Austria,40,2015,13662
+Egypt,Austria,40,2020,15070
+Egypt,Austria,40,2024,16395
+Egypt,Bahamas,44,1990,9
+Egypt,Bahamas,44,1995,8
+Egypt,Bahamas,44,2000,7
+Egypt,Bahamas,44,2005,18
+Egypt,Bahamas,44,2010,29
+Egypt,Bahamas,44,2015,31
+Egypt,Bahamas,44,2020,31
+Egypt,Bahamas,44,2024,33
+Egypt,Bahrain,48,1990,22384
+Egypt,Bahrain,48,1995,24527
+Egypt,Bahrain,48,2000,25371
+Egypt,Bahrain,48,2005,40085
+Egypt,Bahrain,48,2010,65008
+Egypt,Bahrain,48,2015,72947
+Egypt,Bahrain,48,2020,79462
+Egypt,Bahrain,48,2024,84943
+Egypt,Belgium,56,1990,1454
+Egypt,Belgium,56,1995,1642
+Egypt,Belgium,56,2000,1852
+Egypt,Belgium,56,2005,2398
+Egypt,Belgium,56,2010,3370
+Egypt,Belgium,56,2015,4382
+Egypt,Belgium,56,2020,5353
+Egypt,Belgium,56,2024,6288
+Egypt,Bolivia (Plurinational State of),68,1990,39
+Egypt,Bolivia (Plurinational State of),68,1995,33
+Egypt,Bolivia (Plurinational State of),68,2000,27
+Egypt,Bolivia (Plurinational State of),68,2005,23
+Egypt,Bolivia (Plurinational State of),68,2010,18
+Egypt,Bolivia (Plurinational State of),68,2015,22
+Egypt,Bolivia (Plurinational State of),68,2020,22
+Egypt,Bolivia (Plurinational State of),68,2024,25
+Egypt,Brazil,76,1990,4222
+Egypt,Brazil,76,1995,3716
+Egypt,Brazil,76,2000,3335
+Egypt,Brazil,76,2005,3258
+Egypt,Brazil,76,2010,3051
+Egypt,Brazil,76,2015,3088
+Egypt,Brazil,76,2020,3396
+Egypt,Brazil,76,2024,3808
+Egypt,Bulgaria,100,1990,30
+Egypt,Bulgaria,100,1995,50
+Egypt,Bulgaria,100,2000,69
+Egypt,Bulgaria,100,2005,96
+Egypt,Bulgaria,100,2010,120
+Egypt,Bulgaria,100,2015,210
+Egypt,Bulgaria,100,2020,358
+Egypt,Bulgaria,100,2024,492
+Egypt,Canada,124,1990,27287
+Egypt,Canada,124,1995,31042
+Egypt,Canada,124,2000,35202
+Egypt,Canada,124,2005,40017
+Egypt,Canada,124,2010,49616
+Egypt,Canada,124,2015,64334
+Egypt,Canada,124,2020,72513
+Egypt,Canada,124,2024,79528
+Egypt,Central African Republic,140,1990,67
+Egypt,Central African Republic,140,1995,65
+Egypt,Central African Republic,140,2000,58
+Egypt,Central African Republic,140,2005,45
+Egypt,Central African Republic,140,2010,45
+Egypt,Central African Republic,140,2015,38
+Egypt,Central African Republic,140,2020,39
+Egypt,Central African Republic,140,2024,42
+Egypt,China,156,1990,631
+Egypt,China,156,1995,749
+Egypt,China,156,2000,892
+Egypt,China,156,2005,1061
+Egypt,China,156,2010,1265
+Egypt,China,156,2015,1300
+Egypt,China,156,2020,1285
+Egypt,China,156,2024,1423
+Egypt,Costa Rica,188,1990,19
+Egypt,Costa Rica,188,1995,11
+Egypt,Costa Rica,188,2000,8
+Egypt,Costa Rica,188,2005,6
+Egypt,Costa Rica,188,2010,12
+Egypt,Costa Rica,188,2015,11
+Egypt,Costa Rica,188,2020,13
+Egypt,Costa Rica,188,2024,16
+Egypt,Croatia,191,1990,179
+Egypt,Croatia,191,1995,254
+Egypt,Croatia,191,2000,220
+Egypt,Croatia,191,2005,123
+Egypt,Croatia,191,2010,245
+Egypt,Croatia,191,2015,247
+Egypt,Croatia,191,2020,232
+Egypt,Croatia,191,2024,221
+Egypt,Cyprus,196,1990,1290
+Egypt,Cyprus,196,1995,1824
+Egypt,Cyprus,196,2000,2358
+Egypt,Cyprus,196,2005,3545
+Egypt,Cyprus,196,2010,5441
+Egypt,Cyprus,196,2015,4995
+Egypt,Cyprus,196,2020,5156
+Egypt,Cyprus,196,2024,5473
+Egypt,Czechia,203,1990,0
+Egypt,Czechia,203,1995,0
+Egypt,Czechia,203,2000,124
+Egypt,Czechia,203,2005,292
+Egypt,Czechia,203,2010,626
+Egypt,Czechia,203,2015,865
+Egypt,Czechia,203,2020,1122
+Egypt,Czechia,203,2024,1315
+Egypt,Denmark*,208,1990,941
+Egypt,Denmark*,208,1995,1141
+Egypt,Denmark*,208,2000,1247
+Egypt,Denmark*,208,2005,1360
+Egypt,Denmark*,208,2010,1483
+Egypt,Denmark*,208,2015,1771
+Egypt,Denmark*,208,2020,1988
+Egypt,Denmark*,208,2024,2187
+Egypt,Estonia,233,1990,0
+Egypt,Estonia,233,1995,0
+Egypt,Estonia,233,2000,0
+Egypt,Estonia,233,2005,0
+Egypt,Estonia,233,2010,41
+Egypt,Estonia,233,2015,68
+Egypt,Estonia,233,2020,161
+Egypt,Estonia,233,2024,164
+Egypt,Finland*,246,1990,209
+Egypt,Finland*,246,1995,276
+Egypt,Finland*,246,2000,342
+Egypt,Finland*,246,2005,584
+Egypt,Finland*,246,2010,758
+Egypt,Finland*,246,2015,1058
+Egypt,Finland*,246,2020,1505
+Egypt,Finland*,246,2024,1772
+Egypt,France*,250,1990,20733
+Egypt,France*,250,1995,21311
+Egypt,France*,250,2000,22749
+Egypt,France*,250,2005,27143
+Egypt,France*,250,2010,29973
+Egypt,France*,250,2015,33678
+Egypt,France*,250,2020,35106
+Egypt,France*,250,2024,36806
+Egypt,Ghana,288,1990,21
+Egypt,Ghana,288,1995,21
+Egypt,Ghana,288,2000,23
+Egypt,Ghana,288,2005,32
+Egypt,Ghana,288,2010,32
+Egypt,Ghana,288,2015,39
+Egypt,Ghana,288,2020,43
+Egypt,Ghana,288,2024,48
+Egypt,Greece,300,1990,12485
+Egypt,Greece,300,1995,22258
+Egypt,Greece,300,2000,32396
+Egypt,Greece,300,2005,30642
+Egypt,Greece,300,2010,29935
+Egypt,Greece,300,2015,28209
+Egypt,Greece,300,2020,28834
+Egypt,Greece,300,2024,30630
+Egypt,Guatemala,320,1990,22
+Egypt,Guatemala,320,1995,21
+Egypt,Guatemala,320,2000,20
+Egypt,Guatemala,320,2005,24
+Egypt,Guatemala,320,2010,28
+Egypt,Guatemala,320,2015,31
+Egypt,Guatemala,320,2020,32
+Egypt,Guatemala,320,2024,35
+Egypt,Guinea,324,1990,0
+Egypt,Guinea,324,1995,0
+Egypt,Guinea,324,2000,0
+Egypt,Guinea,324,2005,0
+Egypt,Guinea,324,2010,0
+Egypt,Guinea,324,2015,27
+Egypt,Guinea,324,2020,24
+Egypt,Guinea,324,2024,23
+Egypt,Hungary,348,1990,251
+Egypt,Hungary,348,1995,390
+Egypt,Hungary,348,2000,529
+Egypt,Hungary,348,2005,649
+Egypt,Hungary,348,2010,775
+Egypt,Hungary,348,2015,1264
+Egypt,Hungary,348,2020,2220
+Egypt,Hungary,348,2024,2619
+Egypt,Iceland,352,1990,8
+Egypt,Iceland,352,1995,12
+Egypt,Iceland,352,2000,15
+Egypt,Iceland,352,2005,22
+Egypt,Iceland,352,2010,27
+Egypt,Iceland,352,2015,29
+Egypt,Iceland,352,2020,45
+Egypt,Iceland,352,2024,68
+Egypt,Iraq,368,1990,11075
+Egypt,Iraq,368,1995,13058
+Egypt,Iraq,368,2000,12375
+Egypt,Iraq,368,2005,14394
+Egypt,Iraq,368,2010,14702
+Egypt,Iraq,368,2015,14363
+Egypt,Iraq,368,2020,14498
+Egypt,Iraq,368,2024,14705
+Egypt,Israel,376,1990,22985
+Egypt,Israel,376,1995,24052
+Egypt,Israel,376,2000,22931
+Egypt,Israel,376,2005,21359
+Egypt,Israel,376,2010,19994
+Egypt,Israel,376,2015,21383
+Egypt,Israel,376,2020,23060
+Egypt,Israel,376,2024,24428
+Egypt,Italy,380,1990,13307
+Egypt,Italy,380,1995,20806
+Egypt,Italy,380,2000,31202
+Egypt,Italy,380,2005,53164
+Egypt,Italy,380,2010,75373
+Egypt,Italy,380,2015,103239
+Egypt,Italy,380,2020,133078
+Egypt,Italy,380,2024,157018
+Egypt,Japan,392,1990,352
+Egypt,Japan,392,1995,602
+Egypt,Japan,392,2000,1049
+Egypt,Japan,392,2005,1319
+Egypt,Japan,392,2010,1724
+Egypt,Japan,392,2015,1937
+Egypt,Japan,392,2020,2331
+Egypt,Japan,392,2024,2236
+Egypt,Jordan,400,1990,129780
+Egypt,Jordan,400,1995,123678
+Egypt,Jordan,400,2000,117577
+Egypt,Jordan,400,2005,147608
+Egypt,Jordan,400,2010,381955
+Egypt,Jordan,400,2015,616302
+Egypt,Jordan,400,2020,706516
+Egypt,Jordan,400,2024,767948
+Egypt,Kuwait,414,1990,133572
+Egypt,Kuwait,414,1995,108538
+Egypt,Kuwait,414,2000,118556
+Egypt,Kuwait,414,2005,130001
+Egypt,Kuwait,414,2010,168295
+Egypt,Kuwait,414,2015,353426
+Egypt,Kuwait,414,2020,410273
+Egypt,Kuwait,414,2024,449863
+Egypt,Latvia,428,1990,5
+Egypt,Latvia,428,1995,8
+Egypt,Latvia,428,2000,11
+Egypt,Latvia,428,2005,26
+Egypt,Latvia,428,2010,42
+Egypt,Latvia,428,2015,37
+Egypt,Latvia,428,2020,80
+Egypt,Latvia,428,2024,74
+Egypt,Lebanon,422,1990,10940
+Egypt,Lebanon,422,1995,10940
+Egypt,Lebanon,422,2000,12109
+Egypt,Lebanon,422,2005,13779
+Egypt,Lebanon,422,2010,15448
+Egypt,Lebanon,422,2015,17117
+Egypt,Lebanon,422,2020,18786
+Egypt,Lebanon,422,2024,10620
+Egypt,Libya,434,1990,8384
+Egypt,Libya,434,1995,11822
+Egypt,Libya,434,2000,15455
+Egypt,Libya,434,2005,17035
+Egypt,Libya,434,2010,18695
+Egypt,Libya,434,2015,20932
+Egypt,Libya,434,2020,22420
+Egypt,Libya,434,2024,23699
+Egypt,Liechtenstein,438,1990,0
+Egypt,Liechtenstein,438,1995,0
+Egypt,Liechtenstein,438,2000,0
+Egypt,Liechtenstein,438,2005,0
+Egypt,Liechtenstein,438,2010,13
+Egypt,Liechtenstein,438,2015,19
+Egypt,Liechtenstein,438,2020,19
+Egypt,Liechtenstein,438,2024,20
+Egypt,Lithuania,440,1990,3
+Egypt,Lithuania,440,1995,4
+Egypt,Lithuania,440,2000,3
+Egypt,Lithuania,440,2005,31
+Egypt,Lithuania,440,2010,56
+Egypt,Lithuania,440,2015,54
+Egypt,Lithuania,440,2020,86
+Egypt,Lithuania,440,2024,91
+Egypt,Luxembourg,442,1990,25
+Egypt,Luxembourg,442,1995,23
+Egypt,Luxembourg,442,2000,22
+Egypt,Luxembourg,442,2005,19
+Egypt,Luxembourg,442,2010,17
+Egypt,Luxembourg,442,2015,25
+Egypt,Luxembourg,442,2020,347
+Egypt,Luxembourg,442,2024,401
+Egypt,Maldives,462,1990,15
+Egypt,Maldives,462,1995,24
+Egypt,Maldives,462,2000,33
+Egypt,Maldives,462,2005,27
+Egypt,Maldives,462,2010,32
+Egypt,Maldives,462,2015,37
+Egypt,Maldives,462,2020,38
+Egypt,Maldives,462,2024,41
+Egypt,Mali,466,1990,0
+Egypt,Mali,466,1995,0
+Egypt,Mali,466,2000,0
+Egypt,Mali,466,2005,0
+Egypt,Mali,466,2010,589
+Egypt,Mali,466,2015,724
+Egypt,Mali,466,2020,848
+Egypt,Mali,466,2024,952
+Egypt,Malta,470,1990,255
+Egypt,Malta,470,1995,299
+Egypt,Malta,470,2000,379
+Egypt,Malta,470,2005,446
+Egypt,Malta,470,2010,383
+Egypt,Malta,470,2015,648
+Egypt,Malta,470,2020,1410
+Egypt,Malta,470,2024,2451
+Egypt,Mauritania,478,1990,202
+Egypt,Mauritania,478,1995,215
+Egypt,Mauritania,478,2000,222
+Egypt,Mauritania,478,2005,224
+Egypt,Mauritania,478,2010,156
+Egypt,Mauritania,478,2015,225
+Egypt,Mauritania,478,2020,245
+Egypt,Mauritania,478,2024,263
+Egypt,Mexico,484,1990,73
+Egypt,Mexico,484,1995,90
+Egypt,Mexico,484,2000,111
+Egypt,Mexico,484,2005,148
+Egypt,Mexico,484,2010,194
+Egypt,Mexico,484,2015,240
+Egypt,Mexico,484,2020,287
+Egypt,Mexico,484,2024,349
+Egypt,Morocco,504,1990,1271
+Egypt,Morocco,504,1995,1166
+Egypt,Morocco,504,2000,1228
+Egypt,Morocco,504,2005,1303
+Egypt,Morocco,504,2010,1416
+Egypt,Morocco,504,2015,1825
+Egypt,Morocco,504,2020,2005
+Egypt,Morocco,504,2024,2176
+Egypt,Namibia,516,1990,257
+Egypt,Namibia,516,1995,245
+Egypt,Namibia,516,2000,229
+Egypt,Namibia,516,2005,181
+Egypt,Namibia,516,2010,174
+Egypt,Namibia,516,2015,170
+Egypt,Namibia,516,2020,180
+Egypt,Namibia,516,2024,191
+Egypt,Netherlands*,528,1990,6684
+Egypt,Netherlands*,528,1995,7718
+Egypt,Netherlands*,528,2000,9303
+Egypt,Netherlands*,528,2005,11188
+Egypt,Netherlands*,528,2010,11933
+Egypt,Netherlands*,528,2015,13047
+Egypt,Netherlands*,528,2020,16892
+Egypt,Netherlands*,528,2024,20227
+Egypt,North Macedonia,807,1990,1969
+Egypt,North Macedonia,807,1995,1843
+Egypt,North Macedonia,807,2000,1717
+Egypt,North Macedonia,807,2005,1765
+Egypt,North Macedonia,807,2010,1813
+Egypt,North Macedonia,807,2015,1964
+Egypt,North Macedonia,807,2020,1971
+Egypt,North Macedonia,807,2024,1978
+Egypt,Norway*,578,1990,290
+Egypt,Norway*,578,1995,310
+Egypt,Norway*,578,2000,383
+Egypt,Norway*,578,2005,500
+Egypt,Norway*,578,2010,726
+Egypt,Norway*,578,2015,1071
+Egypt,Norway*,578,2020,1355
+Egypt,Norway*,578,2024,1507
+Egypt,Oman,512,1990,19605
+Egypt,Oman,512,1995,20046
+Egypt,Oman,512,2000,20497
+Egypt,Oman,512,2005,22643
+Egypt,Oman,512,2010,29899
+Egypt,Oman,512,2015,68029
+Egypt,Oman,512,2020,65728
+Egypt,Oman,512,2024,84977
+Egypt,Panama,591,1990,21
+Egypt,Panama,591,1995,30
+Egypt,Panama,591,2000,42
+Egypt,Panama,591,2005,47
+Egypt,Panama,591,2010,63
+Egypt,Panama,591,2015,73
+Egypt,Panama,591,2020,87
+Egypt,Panama,591,2024,133
+Egypt,Poland,616,1990,61
+Egypt,Poland,616,1995,99
+Egypt,Poland,616,2000,160
+Egypt,Poland,616,2005,299
+Egypt,Poland,616,2010,594
+Egypt,Poland,616,2015,1112
+Egypt,Poland,616,2020,2059
+Egypt,Poland,616,2024,3184
+Egypt,Portugal,620,1990,30
+Egypt,Portugal,620,1995,64
+Egypt,Portugal,620,2000,101
+Egypt,Portugal,620,2005,256
+Egypt,Portugal,620,2010,370
+Egypt,Portugal,620,2015,420
+Egypt,Portugal,620,2020,480
+Egypt,Portugal,620,2024,540
+Egypt,Puerto Rico*,630,1990,69
+Egypt,Puerto Rico*,630,1995,72
+Egypt,Puerto Rico*,630,2000,77
+Egypt,Puerto Rico*,630,2005,60
+Egypt,Puerto Rico*,630,2010,36
+Egypt,Puerto Rico*,630,2015,35
+Egypt,Puerto Rico*,630,2020,14
+Egypt,Puerto Rico*,630,2024,13
+Egypt,Qatar,634,1990,174
+Egypt,Qatar,634,1995,231
+Egypt,Qatar,634,2000,309
+Egypt,Qatar,634,2005,48263
+Egypt,Qatar,634,2010,131631
+Egypt,Qatar,634,2015,202566
+Egypt,Qatar,634,2020,179900
+Egypt,Qatar,634,2024,192680
+Egypt,Russian Federation,643,1990,1499
+Egypt,Russian Federation,643,1995,1488
+Egypt,Russian Federation,643,2000,1425
+Egypt,Russian Federation,643,2005,1245
+Egypt,Russian Federation,643,2010,939
+Egypt,Russian Federation,643,2015,2038
+Egypt,Russian Federation,643,2020,4049
+Egypt,Russian Federation,643,2024,5856
+Egypt,Saudi Arabia,682,1990,842428
+Egypt,Saudi Arabia,682,1995,901867
+Egypt,Saudi Arabia,682,2000,957366
+Egypt,Saudi Arabia,682,2005,1153829
+Egypt,Saudi Arabia,682,2010,1317642
+Egypt,Saudi Arabia,682,2015,1509854
+Egypt,Saudi Arabia,682,2020,1475593
+Egypt,Saudi Arabia,682,2024,1498313
+Egypt,Slovakia,703,1990,9
+Egypt,Slovakia,703,1995,55
+Egypt,Slovakia,703,2000,118
+Egypt,Slovakia,703,2005,133
+Egypt,Slovakia,703,2010,149
+Egypt,Slovakia,703,2015,195
+Egypt,Slovakia,703,2020,260
+Egypt,Slovakia,703,2024,283
+Egypt,Slovenia,705,1990,14
+Egypt,Slovenia,705,1995,29
+Egypt,Slovenia,705,2000,51
+Egypt,Slovenia,705,2005,56
+Egypt,Slovenia,705,2010,91
+Egypt,Slovenia,705,2015,113
+Egypt,Slovenia,705,2020,142
+Egypt,Slovenia,705,2024,161
+Egypt,South Africa,710,1990,2615
+Egypt,South Africa,710,1995,1908
+Egypt,South Africa,710,2000,1879
+Egypt,South Africa,710,2005,3223
+Egypt,South Africa,710,2010,2902
+Egypt,South Africa,710,2015,3437
+Egypt,South Africa,710,2020,2657
+Egypt,South Africa,710,2024,2476
+Egypt,South Sudan,728,1990,0
+Egypt,South Sudan,728,1995,0
+Egypt,South Sudan,728,2000,0
+Egypt,South Sudan,728,2005,0
+Egypt,South Sudan,728,2010,5243
+Egypt,South Sudan,728,2015,5145
+Egypt,South Sudan,728,2020,5275
+Egypt,South Sudan,728,2024,5465
+Egypt,Sri Lanka,144,1990,1
+Egypt,Sri Lanka,144,1995,15
+Egypt,Sri Lanka,144,2000,31
+Egypt,Sri Lanka,144,2005,63
+Egypt,Sri Lanka,144,2010,128
+Egypt,Sri Lanka,144,2015,130
+Egypt,Sri Lanka,144,2020,131
+Egypt,Sri Lanka,144,2024,132
+Egypt,State of Palestine,275,1990,17920
+Egypt,State of Palestine,275,1995,17515
+Egypt,State of Palestine,275,2000,17104
+Egypt,State of Palestine,275,2005,17061
+Egypt,State of Palestine,275,2010,20333
+Egypt,State of Palestine,275,2015,21218
+Egypt,State of Palestine,275,2020,21588
+Egypt,State of Palestine,275,2024,21564
+Egypt,Sudan,729,1990,21455
+Egypt,Sudan,729,1995,21886
+Egypt,Sudan,729,2000,22327
+Egypt,Sudan,729,2005,23620
+Egypt,Sudan,729,2010,14675
+Egypt,Sudan,729,2015,13423
+Egypt,Sudan,729,2020,18566
+Egypt,Sudan,729,2024,32270
+Egypt,Sweden,752,1990,1400
+Egypt,Sweden,752,1995,1853
+Egypt,Sweden,752,2000,2055
+Egypt,Sweden,752,2005,2452
+Egypt,Sweden,752,2010,3535
+Egypt,Sweden,752,2015,6022
+Egypt,Sweden,752,2020,9299
+Egypt,Sweden,752,2024,12132
+Egypt,Tunisia,788,1990,607
+Egypt,Tunisia,788,1995,602
+Egypt,Tunisia,788,2000,698
+Egypt,Tunisia,788,2005,667
+Egypt,Tunisia,788,2010,880
+Egypt,Tunisia,788,2015,1136
+Egypt,Tunisia,788,2020,1206
+Egypt,Tunisia,788,2024,1267
+Egypt,Türkiye,792,1990,2365
+Egypt,Türkiye,792,1995,1591
+Egypt,Türkiye,792,2000,817
+Egypt,Türkiye,792,2005,1669
+Egypt,Türkiye,792,2010,2627
+Egypt,Türkiye,792,2015,4282
+Egypt,Türkiye,792,2020,29478
+Egypt,Türkiye,792,2024,42894
+Egypt,United Arab Emirates,784,1990,165437
+Egypt,United Arab Emirates,784,1995,204664
+Egypt,United Arab Emirates,784,2000,254074
+Egypt,United Arab Emirates,784,2005,335290
+Egypt,United Arab Emirates,784,2010,562083
+Egypt,United Arab Emirates,784,2015,707918
+Egypt,United Arab Emirates,784,2020,741460
+Egypt,United Arab Emirates,784,2024,841883
+Egypt,United States of America*,840,1990,68959
+Egypt,United States of America*,840,1995,86749
+Egypt,United States of America*,840,2000,114611
+Egypt,United States of America*,840,2005,133243
+Egypt,United States of America*,840,2010,148183
+Egypt,United States of America*,840,2015,192005
+Egypt,United States of America*,840,2020,229880
+Egypt,United States of America*,840,2024,262714
+Egypt,Venezuela (Bolivarian Republic of),862,1990,472
+Egypt,Venezuela (Bolivarian Republic of),862,1995,350
+Egypt,Venezuela (Bolivarian Republic of),862,2000,258
+Egypt,Venezuela (Bolivarian Republic of),862,2005,225
+Egypt,Venezuela (Bolivarian Republic of),862,2010,198
+Egypt,Venezuela (Bolivarian Republic of),862,2015,185
+Egypt,Venezuela (Bolivarian Republic of),862,2020,173
+Egypt,Venezuela (Bolivarian Republic of),862,2024,165
+Egypt,Yemen,887,1990,8579
+Egypt,Yemen,887,1995,8886
+Egypt,Yemen,887,2000,9206
+Egypt,Yemen,887,2005,9808
+Egypt,Yemen,887,2010,10621
+Egypt,Yemen,887,2015,7596
+Egypt,Yemen,887,2020,7739
+Egypt,Yemen,887,2024,7857
+Egypt,Zambia,894,1990,235
+Egypt,Zambia,894,1995,139
+Egypt,Zambia,894,2000,83
+Egypt,Zambia,894,2005,116
+Egypt,Zambia,894,2010,164
+Egypt,Zambia,894,2015,144
+Egypt,Zambia,894,2020,200
+Egypt,Zambia,894,2024,265

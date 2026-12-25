@@ -12,8 +12,8 @@ The headline result is uncomfortable for the standard story. The size of the Egy
 |---|---|
 | `egypt_migration.db` | SQLite database with five tables, built from the raw source files |
 | `sql/queries.sql` | 12 analysis queries: headline stock, growth rates, destinations, Gulf share, drivers, students, doctors, remittances |
-| `dashboard/index.html` | The dashboard. One file, no external dependencies, data embedded as JSON so it loads anywhere |
-| `dashboard/data.json` | The exact series the dashboard plots |
+| `docs/index.html` | The dashboard. One file, no external dependencies, data embedded as JSON so it loads anywhere |
+| `docs/data.json` | The exact series the dashboard plots |
 | `data/` | Cleaned series, one file per source, plus `SOURCES.md` |
 | `INSIGHTS.md` | The written analysis: five findings a hiring manager can read in five minutes |
 
@@ -45,7 +45,7 @@ The difference between the first two is not an error. It is mostly the second an
 1. Raw files downloaded from each source and kept untouched in the pipeline (`data/raw_*`).
 2. Loaded into SQLite (`egypt_migration.db`) with one table per source, typed and with the source year preserved.
 3. Analysis in `sql/queries.sql`, including the period-by-period comparison of diaspora growth against the two candidate drivers.
-4. Dashboard generated from `dashboard/data.json`, which is produced by SQL, so the page and the queries cannot drift apart.
+4. Dashboard generated from `docs/data.json`, which is produced by SQL, so the page and the queries cannot drift apart.
 
 ## Limitations, said plainly
 

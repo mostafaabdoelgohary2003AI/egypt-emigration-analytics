@@ -942,7 +942,7 @@ function dualBars(host,labels,vals,line,opt){
   const d=line.map(function(v,i){return (i?'L':'M')+o.x(i)+','+ly(v)}).join(' ');
   o.s.appendChild(el('path',{d:d,fill:'none',stroke:opt.lineColor||'#f2b34b','stroke-width':2.5}));
   line.forEach(function(v,i){o.s.appendChild(el('circle',{cx:o.x(i),cy:ly(v),r:4,fill:opt.lineColor||'#f2b34b'}));
-    const t=el('text',{x:o.x(i),y:ly(v)-11,'text-anchor':'middle',class:'lbl',fill:opt.lineColor||'#f2b34b','font-weight':'600'});t.textContent=v+(opt.suffix||'');o.s.appendChild(t);});
+    const t=el('text',{x:o.x(i),y:ly(v)-11,'text-anchor':'middle',class:'lbl',fill:opt.lineColor||'#f2b34b','font-weight':'600',stroke:'#0b1a24','stroke-width':3.5,'paint-order':'stroke'});t.textContent=v+(opt.suffix||'');o.s.appendChild(t);});
 }
 const k=document.getElementById('kpis');
 const last=D.total[D.total.length-1], first=D.total[0];

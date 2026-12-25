@@ -49,14 +49,15 @@ GROUP BY b.year ORDER BY b.year;
 
 -- Q8. Five-year periods: stock change vs drivers (the core finding)
 WITH s AS (SELECT year, SUM(stock) AS stock FROM stock_by_destination GROUP BY year),
+r AS (SELECT year, stock, ROW_NUMBER() OVER (ORDER BY year) AS n FROM s),
 p AS (SELECT a.year AS y0, b.year AS y1, a.stock AS s0, b.stock AS s1,
              (b.stock-a.stock)*1.0/(b.year-a.year) AS per_year
-      FROM s a JOIN s b ON b.year>a.year)
+      FROM r a JOIN r b ON b.n = a.n + 1)
 SELECT y0||'-'||y1 AS period, ROUND(per_year) AS added_per_year,
-  (SELECT ROUND(AVG(usd_per_bbl),1) FROM brent WHERE year BETWEEN p.y0 AND p.y1-1) AS brent_avg,
+  (SELECT ROUND(AVG(usd_per_bbl),1) FROM brent WHERE year >= p.y0 AND year < p.y1) AS brent_avg,
   (SELECT ROUND(100.0*(MAX(CASE WHEN year=p.y1 THEN value END)/MAX(CASE WHEN year=p.y0 THEN value END)-1),0)
      FROM wdi WHERE country_code='EGY' AND indicator_code='PA.NUS.FCRF') AS egp_depreciation_pct,
-  (SELECT ROUND(AVG(value),1) FROM wdi WHERE country_code='EGY' AND indicator_code='SL.UEM.1524.ZS' AND year BETWEEN p.y0 AND p.y1-1) AS youth_unemp_avg
+  (SELECT ROUND(AVG(value),1) FROM wdi WHERE country_code='EGY' AND indicator_code='SL.UEM.1524.ZS' AND year >= p.y0 AND year < p.y1) AS youth_unemp_avg
 FROM p ORDER BY y0;
 
 -- Q9. Egyptian students abroad (UNESCO UIS, inbound mobile students from Egypt)

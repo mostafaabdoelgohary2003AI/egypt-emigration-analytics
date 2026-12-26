@@ -115,19 +115,35 @@ function lineChart(host,series,xlabels,opt){
   });
 }
 function barChart(host,rows,opt){
-  opt=opt||{};const rtl=opt.rtl,nar=opt.narrow,W=nar?640:1000,rowH=nar?40:31;
-  const S=nar?1.5:1, fs=(11*S).toFixed(1)+'px';
-  const padL=rtl?(nar?52:62):(nar?120:190),padR=rtl?(nar?120:190):(nar?52:62);
-  const H=rows.length*rowH+16;
-  host.innerHTML='';const s=frame(host,W,H);
+  opt=opt||{};const rtl=opt.rtl,nar=opt.narrow;
+  host.innerHTML='';
   const max=Math.max.apply(null,rows.map(function(r){return r[2]}));
+  if(nar){
+    const W=620,rowH=54,H=rows.length*rowH+6;
+    const s=frame(host,W,H);
+    rows.forEach(function(r,i){
+      const y=6+i*rowH;
+      const lab=el('text',{x:rtl?W-6:6,y:y+18,'text-anchor':rtl?'end':'start',class:'lbl','font-size':'17px'});
+      lab.textContent=opt.arabic?r[1]:r[0];s.appendChild(lab);
+      const val=el('text',{x:rtl?6:W-6,y:y+18,'text-anchor':rtl?'start':'end',class:'lbl','font-size':'17px',fill:'#9fd7de'});
+      val.textContent=fmt(r[2]);s.appendChild(val);
+      const w=(W-12)*(r[2]/max);
+      const x=rtl?(W-6-w):6;
+      s.appendChild(el('rect',{x:x,y:y+26,width:Math.max(w,2),height:15,rx:4,fill:'#17C5C5',opacity:.85}));
+    });
+    return;
+  }
+  const W=1000,rowH=31;
+  const padL=rtl?62:190,padR=rtl?190:62;
+  const H=rows.length*rowH+16;
+  const s=frame(host,W,H);
   rows.forEach(function(r,i){
     const y=8+i*rowH,w=(W-padL-padR)*(r[2]/max);
     const x=rtl?(W-padR-w):padL;
-    s.appendChild(el('rect',{x:x,y:y+5,width:Math.max(w,2),height:rowH-14,rx:4,fill:'#17C5C5',opacity:.85}));
-    const t=el('text',{x:rtl?W-padR+8:padL-8,y:y+rowH/2+5,'text-anchor':rtl?'start':'end',class:'lbl','font-size':fs});
+    s.appendChild(el('rect',{x:x,y:y+4,width:Math.max(w,2),height:rowH-12,rx:4,fill:'#17C5C5',opacity:.85}));
+    const t=el('text',{x:rtl?W-padR+10:padL-10,y:y+rowH/2+4,'text-anchor':rtl?'start':'end',class:'lbl','font-size':'11.5px'});
     t.textContent=opt.arabic?r[1]:r[0];s.appendChild(t);
-    const v=el('text',{x:rtl?8:W-8,y:y+rowH/2+5,'text-anchor':rtl?'start':'end',class:'lbl','font-size':fs});
+    const v=el('text',{x:rtl?12:W-12,y:y+rowH/2+4,'text-anchor':rtl?'start':'end',class:'lbl','font-size':'11.5px'});
     v.textContent=fmt(r[2]);s.appendChild(v);
   });
 }

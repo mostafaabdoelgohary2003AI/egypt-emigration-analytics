@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egyptian Emigration 1990-2024 | الهجرة المصرية</title>
+<meta name="description" content="Data analysis of Egyptian emigration 1990-2024: UN DESA, World Bank, UNESCO, WHO, CAPMAS.">
+<style>
+@font-face{font-family:'RB';src:url('fonts/RB-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'RB';src:url('fonts/RB-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'RB';src:url('fonts/RB-Light.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap}
+:root{--teal:#17C5C5;--blue:#1B7FC4;--bg:#08131b;--panel:#0e1f2b;--line:#1c3543;--text:#e8f4f7;--muted:#8fa9b8;--warn:#f2b34b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(27,127,196,.18),transparent),radial-gradient(900px 500px at 0% 0%,rgba(23,197,197,.12),transparent),var(--bg);color:var(--text);font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+body[dir="rtl"]{font-family:'RB',Poppins,-apple-system,'Segoe UI',Tahoma,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:34px 22px 80px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.lang{border:1px solid var(--line);background:rgba(23,197,197,.08);color:var(--text);border-radius:999px;padding:8px 16px;font-size:13.5px;font-family:inherit;cursor:pointer;transition:.2s}
+.lang:hover{border-color:var(--teal);background:rgba(23,197,197,.16)}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:30px}
+.eyebrow{color:var(--teal);letter-spacing:.16em;text-transform:uppercase;font-size:11.5px;font-weight:600}
+body[dir="rtl"] .eyebrow{letter-spacing:0}
+h1{font-size:clamp(27px,4.1vw,44px);line-height:1.15;margin:10px 0 12px;font-weight:700}
+body[dir="rtl"] h1{line-height:1.35}
+h1 span{background:linear-gradient(90deg,var(--teal),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);max-width:780px;font-size:15.5px;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:30px 0 10px}
+.kpi{background:linear-gradient(160deg,rgba(23,197,197,.10),rgba(27,127,196,.05));border:1px solid var(--line);border-radius:14px;padding:18px}
+.kpi b{display:block;font-size:29px;font-weight:700;letter-spacing:-.5px}
+body[dir="rtl"] .kpi b{letter-spacing:0;font-size:27px}
+.kpi small{color:var(--muted);font-size:12.5px;display:block;margin-top:6px}
+.kpi .sub{color:var(--teal);font-size:11.5px;font-weight:600;display:block;margin-top:6px}
+section{margin:42px 0}
+h2{font-size:21px;margin:0 0 8px;font-weight:600}
+body[dir="rtl"] h2{font-size:20px;line-height:1.5}
+h2 .n{color:var(--teal);font-size:12.5px;font-weight:700;letter-spacing:.1em;display:block;margin-bottom:7px}
+body[dir="rtl"] h2 .n{letter-spacing:0}
+p{color:#cfe2ea;max-width:880px;margin:12px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 16px 6px;margin-top:16px}
+.card .cap{color:var(--muted);font-size:12.5px;margin:2px 0 8px}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.axis text{fill:var(--muted);font-size:11px;font-family:inherit}
+.lbl{fill:var(--text);font-size:11.5px;font-family:inherit}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-inline-end:6px;vertical-align:-1px}
+.note{border-inline-start:3px solid var(--warn);background:rgba(242,179,75,.07);padding:14px 16px;border-radius:12px;margin-top:16px;font-size:13.8px;color:#f0e2c8}
+.defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.def{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.def b{font-size:25px;display:block;margin-bottom:6px}
+.def span{color:var(--muted);font-size:12.8px;display:block}
+.def em{color:var(--teal);font-style:normal;font-size:11.5px;display:block;margin-top:8px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+th,td{text-align:start;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--teal);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+body[dir="rtl"] th{letter-spacing:0;font-size:12px;text-transform:none}
+td.num{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.tag{display:inline-block;font-size:11px;color:var(--teal);border:1px solid rgba(23,197,197,.4);border-radius:99px;padding:2px 10px;margin-inline-end:6px;margin-bottom:6px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#bfe9ee}
+@media (max-width:640px){
+ .wrap{padding:22px 14px 60px}
+ h1{font-size:25px}
+ .kpi b{font-size:25px}
+ .kpi{padding:14px}
+ h2{font-size:18px}
+ table{font-size:12px}
+ th,td{padding:8px 7px}
+}
+</style>
+</head>
+<body dir="ltr">
+<div class="wrap">
+<header>
+  <div class="topbar">
+    <div class="eyebrow" id="eyebrow"></div>
+    <button class="lang" id="langBtn" type="button"></button>
+  </div>
+  <h1><span id="h1a"></span> <span id="h1b" class="grad"></span></h1>
+  <p class="lede" id="lede"></p>
+</header>
+<div class="kpis" id="kpis"></div>
+<div id="body"></div>
+<footer>
+  <div><span class="tag">SQL</span><span class="tag">UN DESA</span><span class="tag">World Bank</span><span class="tag">UNESCO UIS</span><span class="tag">WHO</span><span class="tag">CAPMAS</span></div>
+  <p id="footer" style="margin-top:12px"></p>
+</footer>
+</div>
+<script>
+const T = "__T__";
+const D = "__D__";
+const ns='http://www.w3.org/2000/svg';
+function el(t,a){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function fmt(n){return n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?Math.round(n/1e3)+'k':Math.round(n);}
+function frame(host,W,H){const s=el('svg',{viewBox:'0 0 '+W+' '+H});host.appendChild(s);return s;}
+
+function lineChart(host,series,xlabels,opt){
+  opt=opt||{};const rtl=opt.rtl,W=1000,H=opt.H||290,pad={l:rtl?18:60,r:rtl?60:18,t:16,b:34};
+  const s=frame(host,W,H);
+  const all=series.reduce(function(a,x){return a.concat(x.data)},[]);
+  const max=Math.max.apply(null,all)*1.1;
+  const X=function(i){return pad.l+(W-pad.l-pad.r)*(xlabels.length>1?i/(xlabels.length-1):0.5)};
+  const Y=function(v){return H-pad.b-(H-pad.t-pad.b)*(v/max)};
+  [0,.25,.5,.75,1].forEach(function(f){const v=max*f,y=Y(v);
+    s.appendChild(el('line',{x1:pad.l,x2:W-pad.r,y1:y,y2:y,stroke:'#1c3543'}));
+    const t=el('text',{x:rtl?W-pad.r+8:pad.l-8,y:y+4,'text-anchor':rtl?'start':'end',class:'axis'});t.textContent=fmt(v);s.appendChild(t);});
+  xlabels.forEach(function(lab,i){const t=el('text',{x:X(i),y:H-pad.b+17,'text-anchor':'middle',class:'axis'});t.textContent=lab;s.appendChild(t);});
+  series.forEach(function(se){
+    const d=se.data.map(function(v,i){return (i?'L':'M')+X(i)+','+Y(v)}).join(' ');
+    if(se.fill)s.appendChild(el('path',{d:d+' L'+X(se.data.length-1)+','+(H-pad.b)+' L'+X(0)+','+(H-pad.b)+' Z',fill:se.color,opacity:.12}));
+    s.appendChild(el('path',{d:d,fill:'none',stroke:se.color,'stroke-width':2.5,'stroke-linejoin':'round'}));
+    se.data.forEach(function(v,i){s.appendChild(el('circle',{cx:X(i),cy:Y(v),r:3.5,fill:se.color}));});
+  });
+}
+function barChart(host,rows,opt){
+  opt=opt||{};const rtl=opt.rtl,W=1000,rowH=31,padL=rtl?70:190,padR=rtl?190:70;
+  const H=rows.length*rowH+16;
+  const s=frame(host,W,H);
+  const max=Math.max.apply(null,rows.map(function(r){return r[2]}));
+  rows.forEach(function(r,i){
+    const y=8+i*rowH,w=(W-padL-padR)*(r[2]/max);
+    const x=rtl?(W-padR-w):padL;
+    s.appendChild(el('rect',{x:x,y:y+4,width:Math.max(w,2),height:rowH-12,rx:4,fill:'#17C5C5',opacity:.85}));
+    const t=el('text',{x:rtl?W-padR+10:padL-10,y:y+rowH/2+4,'text-anchor':rtl?'start':'end',class:'lbl'});
+    t.textContent=opt.arabic?r[1]:r[0];s.appendChild(t);
+    const v=el('text',{x:rtl?x-8:x+w+8,y:y+rowH/2+4,'text-anchor':rtl?'end':'start',class:'lbl'});
+    v.textContent=fmt(r[2]);s.appendChild(v);
+  });
+}
+function dualChart(host,labels,vals,line,opt){
+  opt=opt||{};const rtl=opt.rtl,W=1000,H=320,pad={l:rtl?18:60,r:rtl?60:18,t:18,b:36};
+  const s=frame(host,W,H);
+  const vmax=Math.max.apply(null,vals)*1.14;
+  const lmax=Math.max.apply(null,line)*1.2,lmin=Math.min(0,Math.min.apply(null,line)*1.15);
+  const X=function(i){return pad.l+(W-pad.l-pad.r)*((i+0.5)/labels.length)};
+  const bw=(W-pad.l-pad.r)/labels.length*0.52;
+  const BY=function(v){return H-pad.b-(H-pad.t-pad.b)*(v/vmax)};
+  const LY=function(v){return H-pad.b-(H-pad.t-pad.b)*((v-lmin)/(lmax-lmin))};
+  [0,.5,1].forEach(function(f){const y=BY(vmax*f);
+    s.appendChild(el('line',{x1:pad.l,x2:W-pad.r,y1:y,y2:y,stroke:'#1c3543'}));
+    const t=el('text',{x:rtl?W-pad.r+8:pad.l-8,y:y+4,'text-anchor':rtl?'start':'end',class:'axis'});t.textContent=fmt(vmax*f);s.appendChild(t);});
+  labels.forEach(function(lab,i){const x=X(i);
+    s.appendChild(el('rect',{x:x-bw/2,y:BY(vals[i]),width:bw,height:H-pad.b-BY(vals[i]),rx:3,fill:'#17C5C5',opacity:.85}));
+    const t=el('text',{x:x,y:H-pad.b+17,'text-anchor':'middle',class:'axis'});t.textContent=lab;s.appendChild(t);});
+  const d=line.map(function(v,i){return (i?'L':'M')+X(i)+','+LY(v)}).join(' ');
+  s.appendChild(el('path',{d:d,fill:'none',stroke:opt.lineColor,'stroke-width':2.5}));
+  line.forEach(function(v,i){
+    s.appendChild(el('circle',{cx:X(i),cy:LY(v),r:4,fill:opt.lineColor}));
+    const t=el('text',{x:X(i),y:LY(v)-11,'text-anchor':'middle',class:'lbl',fill:opt.lineColor,'font-weight':'600',stroke:'#0b1a24','stroke-width':3.5,'paint-order':'stroke'});
+    t.textContent=v+(opt.suffix||'');s.appendChild(t);});
+}
+function legendHTML(items){return items.map(function(x){return '<span><i style="background:'+x[1]+'"></i>'+x[0]+'</span>'}).join('');}
+
+function draw(lang){
+  const t=T[lang],rtl=lang==='ar';
+  document.getElementById('c1')&&0;
+  const g=function(id){return document.getElementById(id)};
+  if(g('c1'))lineChart(g('c1'),[{data:D.total,color:'#17C5C5',fill:true},{data:D.gulf,color:'#1B7FC4'}],D.years,{rtl:rtl,H:290});
+  if(g('c2'))barChart(g('c2'),D.top,{rtl:rtl,arabic:rtl});
+  if(g('c3'))dualChart(g('c3'),D.periods.map(function(p){return p.p}),D.periods.map(function(p){return p.added}),D.periods.map(function(p){return p.brent}),{rtl:rtl,lineColor:'#f2b34b'});
+  if(g('c4'))dualChart(g('c4'),D.periods.map(function(p){return p.p}),D.periods.map(function(p){return p.added}),D.periods.map(function(p){return p.dep||0}),{rtl:rtl,lineColor:'#e4695a',suffix:'%'});
+  if(g('c5'))lineChart(g('c5'),[{data:D.doctors.map(function(d){return d.per10k}),color:'#17C5C5'}],D.doctors.map(function(d){return String(d.y)}),{rtl:rtl,H:250});
+  if(g('c6'))lineChart(g('c6'),[{data:D.students.map(function(s){return s[1]}),color:'#17C5C5',fill:true}],D.students.map(function(s){return String(s[0])}),{rtl:rtl,H:250});
+  if(g('c7'))barChart(g('c7'),D.students_top,{rtl:rtl,arabic:rtl});
+  if(g('c8'))lineChart(g('c8'),[{data:D.remit.map(function(r){return r[1]}),color:'#1B7FC4',fill:true}],D.remit.map(function(r){return String(r[0])}),{rtl:rtl,H:250});
+}
+
+function render(lang){
+  const t=T[lang],rtl=lang==='ar';
+  document.documentElement.lang=lang;
+  document.documentElement.dir=t.dir;
+  document.body.dir=t.dir;
+  document.getElementById('eyebrow').innerHTML=t.eyebrow;
+  document.getElementById('h1a').textContent=t.h1a;
+  document.getElementById('h1b').textContent=t.h1b;
+  document.getElementById('lede').textContent=t.lede;
+  document.getElementById('langBtn').textContent=t.toggle;
+  document.getElementById('footer').innerHTML=t.footer;
+  const last=D.total[D.total.length-1],first=D.total[0];
+  const vars={last_m:(last/1e6).toFixed(2),first_m:(first/1e6).toFixed(2),
+    mult:(last/first).toFixed(2),gulf:(D.gulf[D.gulf.length-1]/last*100).toFixed(1),
+    stud:fmt(D.students[D.students.length-1][1])};
+  const fill=function(s){return s.replace(/\{(\w+)\}/g,function(_,k){return vars[k]})};
+  document.getElementById('kpis').innerHTML=t.kpis.map(function(k){
+    return '<div class="kpi"><b>'+fill(k[0])+'</b><small>'+fill(k[1])+'</small><span class="sub">'+fill(k[2])+'</span></div>';
+  }).join('');
+  let html='';
+  t.sections.forEach(function(s){
+    html+='<section><h2><span class="n">'+s.n+'</span>'+s.h+'</h2>';
+    if(s.p)s.p.forEach(function(p){html+='<p>'+p+'</p>'});
+    if(s.defs){html+='<div class="defs">'+s.defs.map(function(d){
+      return '<div class="def"><b>'+d[0]+'</b><span>'+d[1]+'</span><em>'+d[2]+'</em></div>'}).join('')+'</div>';}
+    if(s.after)s.after.forEach(function(p){html+='<p>'+p+'</p>'});
+    if(s.chart){html+='<div class="card"><div class="cap">'+s.cap+'</div><div id="'+s.chart+'"></div>';
+      if(s.legend)html+='<div class="legend">'+legendHTML(s.legend)+'</div>';html+='</div>';}
+    if(s.chart2){html+='<div class="card"><div class="cap">'+s.cap2+'</div><div id="'+s.chart2+'"></div>';
+      if(s.legend2)html+='<div class="legend">'+legendHTML(s.legend2)+'</div>';html+='</div>';}
+    if(s.note)html+='<div class="note">'+s.note+'</div>';
+    if(s.table){html+='<div class="tablewrap"><table><tr>'+s.table.head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+
+      s.table.rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td'+(i===1?' class="num"':'')+'>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';}
+    html+='</section>';
+  });
+  document.getElementById('body').innerHTML=html;
+  draw(lang);
+}
+
+let lang=null;
+try{lang=localStorage.getItem('egypt_lang')}catch(e){}
+if(lang!=='ar'&&lang!=='en')lang=(navigator.language||'en').toLowerCase().indexOf('ar')===0?'ar':'en';
+document.getElementById('langBtn').addEventListener('click',function(){
+  lang=lang==='en'?'ar':'en';
+  try{localStorage.setItem('egypt_lang',lang)}catch(e){}
+  render(lang);
+});
+render(lang);
+</script>
+</body>
+</html>

@@ -165,24 +165,30 @@ function draw(lang){
   if(g('c8'))lineChart(g('c8'),[{data:D.remit.map(function(r){return r[1]}),color:'#1B7FC4',fill:true}],D.remit.map(function(r){return String(r[0])}),{rtl:rtl,H:250});
 }
 
+function fixBidi(h){
+  h=h.replace(/(\d{4})&ndash;(\d{4})/g,'<span dir="ltr">$1&ndash;$2</span>');
+  h=h.replace(/\+(\d[\d,]*)/g,'<span dir="ltr">+$1</span>');
+  return h;
+}
+
 function render(lang){
   const t=T[lang],rtl=lang==='ar';
   document.documentElement.lang=lang;
   document.documentElement.dir=t.dir;
   document.body.dir=t.dir;
-  document.getElementById('eyebrow').innerHTML=t.eyebrow;
+  document.getElementById('eyebrow').innerHTML=fixBidi(t.eyebrow);
   document.getElementById('h1a').textContent=t.h1a;
   document.getElementById('h1b').textContent=t.h1b;
   document.getElementById('lede').textContent=t.lede;
   document.getElementById('langBtn').textContent=t.toggle;
-  document.getElementById('footer').innerHTML=t.footer;
+  document.getElementById('footer').innerHTML=fixBidi(t.footer);
   const last=D.total[D.total.length-1],first=D.total[0];
   const vars={last_m:(last/1e6).toFixed(2),first_m:(first/1e6).toFixed(2),
     mult:(last/first).toFixed(2),gulf:(D.gulf[D.gulf.length-1]/last*100).toFixed(1),
     stud:fmt(D.students[D.students.length-1][1])};
   const fill=function(s){return s.replace(/\{(\w+)\}/g,function(_,k){return vars[k]})};
   document.getElementById('kpis').innerHTML=t.kpis.map(function(k){
-    return '<div class="kpi"><b>'+fill(k[0])+'</b><small>'+fill(k[1])+'</small><span class="sub">'+fill(k[2])+'</span></div>';
+    return fixBidi('<div class="kpi"><b>'+fill(k[0])+'</b><small>'+fill(k[1])+'</small><span class="sub">'+fill(k[2])+'</span></div>');
   }).join('');
   let html='';
   t.sections.forEach(function(s){
@@ -200,7 +206,7 @@ function render(lang){
       s.table.rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td'+(i===1?' class="num"':'')+'>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';}
     html+='</section>';
   });
-  document.getElementById('body').innerHTML=html;
+  document.getElementById('body').innerHTML=fixBidi(html);
   draw(lang);
 }
 

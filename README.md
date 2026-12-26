@@ -4,7 +4,9 @@ An end-to-end data analytics project on Egyptian emigration: doctors, engineers 
 
 The headline result is uncomfortable for the standard story. The size of the Egyptian-born population abroad tracks **Gulf demand for labour** (proxied by the Brent price, r = +0.84 across seven UN measurement periods) far better than it tracks **the pound's collapse** (r = -0.36). The two largest devaluations on record sit in the two weakest periods of diaspora growth after 2000.
 
-**[Live dashboard](https://mostafaabdoelgohary2003AI.github.io/egypt-emigration-analytics/)**
+**[Live dashboard](https://mostafaabdoelgohary2003AI.github.io/egypt-emigration-analytics/)** (English and Arabic, switch in the top corner)
+
+The dashboard is bilingual: a language toggle switches the whole page between English (LTR) and Arabic (RTL), including chart labels and axis direction. Arabic uses the RB typeface (Regular, Bold, Light) supplied by the project owner; the web font files are in `docs/fonts/`.
 
 ## What is in the repo
 
@@ -13,6 +15,7 @@ The headline result is uncomfortable for the standard story. The size of the Egy
 | `egypt_migration.db` | SQLite database with five tables, built from the raw source files |
 | `sql/queries.sql` | 12 analysis queries: headline stock, growth rates, destinations, Gulf share, drivers, students, doctors, remittances |
 | `docs/index.html` | The dashboard. One file, no external dependencies, data embedded as JSON so it loads anywhere |
+| `docs/_template.html` + `build_dashboard.py` | The page template and the generator that injects the data and both languages |
 | `docs/data.json` | The exact series the dashboard plots |
 | `data/` | Cleaned series, one file per source, plus `SOURCES.md` |
 | `INSIGHTS.md` | The written analysis: five findings a hiring manager can read in five minutes |

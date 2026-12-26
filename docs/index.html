@@ -113,7 +113,7 @@ function lineChart(host,series,xlabels,opt){
   });
 }
 function barChart(host,rows,opt){
-  opt=opt||{};const rtl=opt.rtl,W=1000,rowH=31,padL=rtl?70:190,padR=rtl?190:70;
+  opt=opt||{};const rtl=opt.rtl,W=1000,rowH=31,padL=rtl?62:190,padR=rtl?190:62;
   const H=rows.length*rowH+16;
   const s=frame(host,W,H);
   const max=Math.max.apply(null,rows.map(function(r){return r[2]}));
@@ -123,7 +123,7 @@ function barChart(host,rows,opt){
     s.appendChild(el('rect',{x:x,y:y+4,width:Math.max(w,2),height:rowH-12,rx:4,fill:'#17C5C5',opacity:.85}));
     const t=el('text',{x:rtl?W-padR+10:padL-10,y:y+rowH/2+4,'text-anchor':rtl?'start':'end',class:'lbl'});
     t.textContent=opt.arabic?r[1]:r[0];s.appendChild(t);
-    const v=el('text',{x:rtl?x-8:x+w+8,y:y+rowH/2+4,'text-anchor':rtl?'end':'start',class:'lbl'});
+    const v=el('text',{x:rtl?12:W-12,y:y+rowH/2+4,'text-anchor':rtl?'start':'end',class:'lbl'});
     v.textContent=fmt(r[2]);s.appendChild(v);
   });
 }
